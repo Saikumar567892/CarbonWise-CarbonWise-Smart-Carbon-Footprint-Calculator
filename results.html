@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonWise • Your Results</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🌍 CarbonWise</a>
+             <ul class="nav-links">
+                 <li><a href="index.html">Home</a></li>
+                <li><a href="personal.html">Personal</a></li>
+                <li><a href="transport.html">Transport</a></li>
+                <li><a href="industrial.html">Industrial</a></li>
+            </ul>
+            <button id="dark-mode-toggle" class="dark-mode-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="results-page">
+            <h2>Your Results Dashboard</h2>
+            <div id="results-display" class="results-grid">
+                <!-- Content injected by app.js -->
+                <div class="results-card total-card">
+                    <h3>Total Annual Emissions</h3>
+                    <p id="results-total">Calculating...</p>
+                    <div class="progress-container">
+                        <div class="progress-bar-outer">
+                            <div id="results-progress-bar" class="progress-bar-inner" style="width: 0%;"></div>
+                        </div>
+                        <p id="results-progress-text">Comparing your footprint...</p>
+                    </div>
+                </div>
+                <div class="results-card chart-card">
+                    <h3>Emission Breakdown</h3>
+                    <canvas id="results-chart"></canvas>
+                </div>
+                <div class="results-card suggestions-card">
+                    <h3>🤖 Smart Suggestions</h3>
+                    <ul id="results-suggestions">
+                        <li>Loading suggestions...</li>
+                    </ul>
+                </div>
+            </div>
+             <div id="error-display" style="text-align: center; margin-top: 2rem; display: none;">
+                 <p style="color: red; font-weight: bold;">Could not load results. Please go back and perform a calculation first.</p>
+                 <a href="index.html#calculators" class="btn-primary" style="margin-top: 1rem;">Go to Calculators</a>
+             </div>
+        </section>
+    </main>
+
+     <footer>
+        <p>© 2025 CarbonWise. All Rights Reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

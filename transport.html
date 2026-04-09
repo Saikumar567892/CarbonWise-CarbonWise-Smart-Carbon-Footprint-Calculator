@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonWise • Transport Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🌍 CarbonWise</a>
+            <ul class="nav-links">
+                 <li><a href="index.html">Home</a></li>
+                <li><a href="personal.html">Personal</a></li>
+                <li><a href="transport.html">Transport</a></li>
+                <li><a href="industrial.html">Industrial</a></li> <!-- This link is already last -->
+            </ul>
+            <button id="dark-mode-toggle" class="dark-mode-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="transport-calculator-page" class="calculator-page">
+            <!-- The .calculator-page class already centers this section -->
+            <h2>🚌 Transport Carbon Footprint</h2>
+            <form id="transport-form" class="calculator-form">
+
+                <fieldset>
+                    <legend>🛣️ Road Travel (per trip/period)</legend>
+                    <div class="form-group">
+                        <label for="t-car-dist">Car Distance (km)</label>
+                        <input id="t-car-dist" type="number" placeholder="e.g., 250">
+                    </div>
+                    <div class="form-group">
+                        <label for="t-car-fuel">Car Fuel Type</label>
+                        <select id="t-car-fuel">
+                            <option value="petrol">Petrol</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="electric">Electric</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="t-bus">Bus Distance (km)</label>
+                        <input id="t-bus" type="number" placeholder="e.g., 80">
+                    </div>
+                    <div class="form-group">
+                        <label for="t-train">Train Distance (km)</label>
+                        <input id="t-train" type="number" placeholder="e.g., 400">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>✈️ Air Travel (per trip)</legend>
+                    <div class="form-group">
+                        <label for="t-flight-short">Short-Haul Flight Distance (&lt; 3 hours, km)</label>
+                        <input id="t-flight-short" type="number" placeholder="e.g., 1500">
+                    </div>
+                    <div class="form-group">
+                        <label for="t-flight-long">Long-Haul Flight Distance (&gt; 3 hours, km)</label>
+                        <input id="t-flight-long" type="number" placeholder="e.g., 8000">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>🚢 Water Travel (Simplified)</legend>
+                    <div class="form-group">
+                        <label for="t-ferry">Ferry Travel (km)</label>
+                        <input id="t-ferry" type="number" placeholder="e.g., 100">
+                    </div>
+                    <!-- More complex shipping would need backend/more data -->
+                </fieldset>
+
+                <button type="submit" class="btn-primary">Calculate & View Results</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+         <div class="container"> <!-- Added container -->
+            <p>© 2025 CarbonWise. All Rights Reserved.</p>
+         </div>
+    </footer>
+    <script src="app.js"></script> <!-- Corrected: Added defer -->
+</body>
+</html>
+

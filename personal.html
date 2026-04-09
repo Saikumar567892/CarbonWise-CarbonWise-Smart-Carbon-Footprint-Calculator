@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonWise • Personal Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🌍 CarbonWise</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="personal.html">Personal</a></li>
+                <li><a href="transport.html">Transport</a></li>
+                <li><a href="industrial.html">Industrial</a></li>
+            </ul>
+            <button id="dark-mode-toggle" class="dark-mode-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="personal-calculator-page" class="calculator-page">
+            <!-- The .calculator-page class already centers this section -->
+            <h2>👤 Personal Carbon Footprint</h2>
+            <form id="personal-form" class="calculator-form">
+
+                <fieldset>
+                    <legend>🏠 Home Energy</legend>
+                    <div class="form-group">
+                        <label for="p-kwh">Electricity Usage (kWh/month)</label>
+                        <input id="p-kwh" type="number" placeholder="e.g., 300">
+                    </div>
+                    <div class="form-group">
+                        <label for="p-lpg">LPG for Cooking (cylinders/month)</label>
+                        <input id="p-lpg" type="number" placeholder="e.g., 1">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>🚗 Daily Travel</legend>
+                    <div class="form-group">
+                        <label for="p-car">Car Travel (km/week)</label>
+                        <input id="p-car" type="number" placeholder="e.g., 150">
+                    </div>
+                    <div class="form-group">
+                        <label for="p-bus">Bus Travel (km/week)</label>
+                        <input id="p-bus" type="number" placeholder="e.g., 50">
+                    </div>
+                    <div class="form-group">
+                        <label for="p-bike">Motorbike/Scooter Travel (km/week)</label>
+                        <input id="p-bike" type="number" placeholder="e.g., 30">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>🍔 Diet (Typical Week)</legend>
+                    <div class="form-group">
+                        <label for="p-meat">Red Meat Meals (per week)</label>
+                        <input id="p-meat" type="number" placeholder="e.g., 3">
+                    </div>
+                    <div class="form-group">
+                        <label for="p-dairy">Dairy Servings (per day)</label>
+                        <input id="p-dairy" type="number" placeholder="e.g., 2">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>🗑️ Waste</legend>
+                    <div class="form-group">
+                        <label for="p-waste">Household Waste (kg/week)</label>
+                        <input id="p-waste" type="number" placeholder="e.g., 5">
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-primary">Calculate & View Results</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+         <div class="container"> <!-- Added container -->
+            <p>© 2025 CarbonWise. All Rights Reserved.</p>
+         </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,376 @@
+/* styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #2ecc71;
+    --secondary-color: #27ae60;
+    --background-color: #f4f6f9;
+    --card-bg-color: #ffffff;
+    --text-color: #34495e;
+    --heading-color: #2c3e50;
+    --border-color: #e0e0e0;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.07); /* Slightly softer shadow */
+    --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --section-padding: 4rem; /* Standard vertical padding for sections */
+    --container-padding: 5%;  /* Standard horizontal padding */
+    --card-padding: 2rem;     /* Standard padding inside cards */
+}
+
+body.dark-mode {
+    --background-color: #1a1a1a;
+    --card-bg-color: #2c2c2c;
+    --text-color: #ecf0f1;
+    --heading-color: #ffffff;
+    --border-color: #444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1200px; /* Consistent max width */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+}
+
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--card-bg-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Lighter shadow */
+    padding: 1rem var(--container-padding);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s;
+}
+
+/* Ensure nav uses container width but header background spans full width */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+
+.nav-links { list-style: none; display: flex; gap: 2rem; }
+
+.nav-links a { text-decoration: none; color: var(--text-color); font-weight: 600; transition: color 0.3s ease; }
+
+.nav-links a:hover { color: var(--primary-color); }
+
+.dark-mode-toggle { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-color); }
+
+/* --- Buttons --- */
+.btn-primary {
+    display: inline-block; /* Allow margin auto */
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    background: var(--gradient);
+    color: white;
+    text-decoration: none; /* For links styled as buttons */
+    text-align: center;
+}
+
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4); }
+
+/* --- Hero Section --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(var(--section-padding) * 1.5) var(--container-padding); /* More padding */
+    color: white;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1446776811953-b23d579212c5?q=80&w=2072') no-repeat center center/cover;
+    min-height: 60vh; /* Ensure hero takes significant space */
+}
+
+.hero-content h1 { font-size: clamp(2.5rem, 6vw, 3.5rem); margin-bottom: 1rem; line-height: 1.2; }
+
+.hero-content p { font-size: clamp(1rem, 3vw, 1.2rem); margin-bottom: 2.5rem; max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.9; }
+
+/* --- General Sections & Cards --- */
+h2 {
+    text-align: center;
+    margin-bottom: 3rem; /* Increase space below section titles */
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: var(--heading-color);
+}
+
+/* Base styles for sections */
+.services-section, .info-section, .contact-section, .calculator-page, #results-page {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+}
+
+.service-cards {
+    display: grid; /* Use grid for better alignment */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem; /* Space below h2 */
+}
+
+.card {
+    background: var(--card-bg-color);
+    border-radius: 16px; /* Consistent radius */
+    padding: var(--card-padding);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); } /* Enhanced hover */
+
+.card h3 { color: var(--primary-color); margin-bottom: 1rem; font-size: 1.3rem; }
+
+.quote-section { text-align: center; padding: 3rem var(--container-padding); background: var(--gradient); color: white; font-size: clamp(1.2rem, 4vw, 1.5rem); font-style: italic; }
+
+/* --- Info Section Specific --- */
+.info-section.card { /* Apply card styling directly to info section */
+    max-width: 1200px;
+    margin-left: auto; /* Center with margin */
+    margin-right: auto;
+    padding: calc(var(--card-padding) * 1.5);
+    text-align: left;
+}
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+.info-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+    display: inline-block;
+}
+.info-item p {
+    margin-top: 1rem;
+    line-height: 1.8;
+}
+
+/* --- Calculator Pages Specific --- */
+.calculator-page {
+    background-color: var(--card-bg-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin-left: auto; /* Center section */
+    margin-right: auto;
+    padding: calc(var(--card-padding) * 1.5);
+}
+.calculator-page h2 {
+    margin-bottom: 3rem;
+}
+fieldset {
+    border: 1px solid var(--border-color);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    background-color: rgba(0,0,0,0.015); /* Even subtler background */
+}
+body.dark-mode fieldset {
+    background-color: rgba(255,255,255,0.02);
+}
+
+legend {
+    padding: 0 0.75rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+.form-group {
+    margin-bottom: 1.5rem; /* Add consistent spacing within forms */
+}
+
+/* --- Forms General --- */
+.calculator-form, .contact-form {
+    max-width: 600px; /* Wider form area */
+    margin: 2rem auto 0; /* Add top margin */
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Remove gap, use margin on form-group */
+}
+.contact-section { text-align: center; }
+
+label { margin-bottom: 0.5rem; font-weight: 600; display: block; } /* Ensure label is block */
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.8rem 1rem; /* Adjust padding */
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: border-color 0.3s, box-shadow 0.3s; /* Add transitions */
+}
+textarea { resize: vertical; min-height: 100px; }
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2334495e' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center; /* Adjust arrow position */
+    background-size: 1.2em; /* Adjust arrow size */
+    padding-right: 3rem; /* More space for arrow */
+    cursor: pointer;
+}
+body.dark-mode select {
+     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ecf0f1' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+}
+
+/* Focus state consistency */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+}
+.calculator-form button.btn-primary {
+    margin-top: 1.5rem; /* Space above submit button */
+    align-self: center; /* Center button */
+    padding: 0.9rem 2.5rem; /* Slightly larger button */
+}
+
+/* --- Results Page Specific --- */
+#results-page {
+    /* Padding applied by the main section rules */
+}
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    background-color: var(--card-bg-color);
+    padding: calc(var(--card-padding) * 1.5);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-top: 2rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.results-card {
+    background-color: var(--background-color);
+    padding: var(--card-padding);
+    border-radius: 12px;
+}
+.results-card.total-card { grid-column: 1 / 2; }
+.results-card.chart-card { grid-column: 2 / 3; display: flex; flex-direction: column; align-items: center; }
+.results-card.suggestions-card { grid-column: 1 / -1; margin-top: 1.5rem; }
+
+.results-card h3 {
+    margin-bottom: 1.5rem;
+    color: var(--heading-color);
+    text-align: center;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+#results-total {
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+#results-chart {
+     max-width: 350px;
+     max-height: 350px;
+     width: 100%; /* Ensure it scales down */
+     margin-top: 1rem;
+}
+.no-chart-data {
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.progress-container { margin-top: 1.5rem; }
+.progress-bar-outer { width: 100%; background-color: var(--border-color); border-radius: 50px; overflow: hidden; }
+.progress-bar-inner { height: 20px; width: 0%; background: var(--gradient); border-radius: 50px; transition: width 1s ease-out; }
+#results-progress-text { font-size: 0.9rem; margin-top: 0.75rem; color: var(--text-color); text-align: center; }
+#results-suggestions { list-style-type: '💡'; padding-left: 1.5rem; margin-top: 1rem; }
+#results-suggestions li { padding-left: 0.75rem; margin-bottom: 1rem; line-height: 1.6; }
+
+#error-display { text-align: center; margin-top: 2rem; }
+#error-display p { color: #e74c3c; font-weight: bold; }
+#error-display .btn-primary { margin-top: 1rem; }
+
+
+/* --- Footer --- */
+footer { text-align: center; padding: 2rem var(--container-padding); margin-top: var(--section-padding); border-top: 1px solid var(--border-color); }
+footer p { opacity: 0.8; font-size: 0.9rem; }
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    .results-card.total-card,
+    .results-card.chart-card,
+    .results-card.suggestions-card {
+        grid-column: auto;
+    }
+    .results-card.chart-card {
+        order: -1;
+    }
+    #results-chart {
+         max-width: 300px;
+         max-height: 300px;
+    }
+}
+@media (max-width: 768px) {
+    :root { /* Adjust padding for smaller screens */
+        --section-padding: 3rem;
+        --container-padding: 1rem;
+        --card-padding: 1.5rem;
+    }
+    .nav-links { display: none; } /* Hide nav links on mobile */
+    .hero-content h1 { font-size: 2.2rem; }
+    .hero-content p { font-size: 1rem; }
+    h2 { font-size: 1.8rem; margin-bottom: 2rem;}
+    .calculator-page { margin-left: var(--container-padding); margin-right: var(--container-padding); } /* Use padding variable */
+    .results-grid { margin-left: auto; margin-right: auto;}
+    fieldset { padding: 1.5rem; }
+}
+@media (max-width: 480px) {
+    :root {
+        --section-padding: 2.5rem;
+        --card-padding: 1rem;
+    }
+    .hero-content h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.6rem; }
+    fieldset { padding: 1rem; }
+    legend { font-size: 1rem; }
+    label { font-size: 0.9rem; }
+    input, select, textarea { font-size: 0.9rem; padding: 0.7rem;}
+    select { padding-right: 2rem; background-size: 1.2em; background-position: right 0.7rem center; }
+    .results-card h3 { font-size: 1.2rem; }
+    #results-total { font-size: 1.8rem; }
+    .btn-primary { padding: 0.7rem 1.5rem; font-size: 0.9rem;}
+}
+

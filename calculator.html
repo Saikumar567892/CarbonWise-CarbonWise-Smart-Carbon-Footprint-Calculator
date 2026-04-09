@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonWise • Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🌍 CarbonWise</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="calculator.html">Calculator</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <button id="dark-mode-toggle" class="dark-mode-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="calculator-hub">
+            <h2>Calculate Your Emissions</h2>
+            <div class="tabs">
+                <button class="tab-link active" data-tab="Personal">👤 Personal</button>
+                <button class="tab-link" data-tab="Transport">🚌 Transport</button>
+                <button class="tab-link" data-tab="Industrial">🏭 Industrial</button>
+            </div>
+
+            <div id="Personal" class="tab-content active">
+                <form id="personal-form" class="calculator-form">
+                    <div class="form-group"><label for="p-kwh">Electricity (kWh/month)</label><input id="p-kwh" type="number" placeholder="e.g., 300"></div>
+                    <div class="form-group"><label for="p-car">Car Travel (km/week)</label><input id="p-car" type="number" placeholder="e.g., 150"></div>
+                    <div class="form-group"><label for="p-lpg">LPG for Cooking (cylinders/month)</label><input id="p-lpg" type="number" placeholder="e.g., 1"></div>
+                    <button type="submit" class="btn-primary">Calculate Personal Footprint</button>
+                </form>
+            </div>
+
+            <div id="Transport" class="tab-content">
+                <form id="transport-form" class="calculator-form">
+                    <div class="form-group"><label for="t-car">Car (km)</label><input id="t-car" type="number" placeholder="e.g., 250"></div>
+                    <div class="form-group"><label for="t-bus">Bus (km)</label><input id="t-bus" type="number" placeholder="e.g., 80"></div>
+                    <div class="form-group"><label for="t-train">Train (km)</label><input id="t-train" type="number" placeholder="e.g., 400"></div>
+                    <div class="form-group"><label for="t-flight">Flight (km)</label><input id="t-flight" type="number" placeholder="e.g., 1500"></div>
+                    <button type="submit" class="btn-primary">Calculate Transport Footprint</button>
+                </form>
+            </div>
+
+            <div id="Industrial" class="tab-content">
+                <form id="industrial-form" class="calculator-form">
+                    <div class="form-group"><label for="i-kwh">Electricity (kWh/month)</label><input id="i-kwh" type="number" placeholder="e.g., 10000"></div>
+                    <div class="form-group"><label for="i-diesel">Diesel (litres/month)</label><input id="i-diesel" type="number" placeholder="e.g., 500"></div>
+                    <div class="form-group"><label for="i-gas">Natural Gas (m³/month)</label><input id="i-gas" type="number" placeholder="e.g., 200"></div>
+                    <button type="submit" class="btn-primary">Calculate Industrial Footprint</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="results-dashboard" class="hidden">
+            <h2>Your Results Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card total-card">
+                    <h3>Total Annual Emissions</h3>
+                    <p id="total-emissions">0 kg CO₂e</p>
+                    <div class="progress-container">
+                        <div class="progress-bar-outer">
+                            <div id="progress-bar-inner" class="progress-bar-inner"></div>
+                        </div>
+                        <p id="progress-text">Your footprint vs. the 2-ton global target.</p>
+                    </div>
+                </div>
+                <div class="dashboard-card chart-card">
+                    <h3>Emission Breakdown</h3>
+                    <canvas id="footprint-chart"></canvas>
+                </div>
+                <div class="dashboard-card suggestions-card">
+                    <h3>🤖 AI-Powered Suggestions</h3>
+                    <ul id="suggestions-list">
+                        <li>Your personalized tips will appear here.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 CarbonWise. All Rights Reserved.</p>
+    </footer>
+
+    <script defer src="app.js"></script>
+</body>
+</html>

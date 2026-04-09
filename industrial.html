@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonWise • Industrial Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+     <header>
+        <nav>
+            <a href="index.html" class="logo">🌍 CarbonWise</a>
+            <ul class="nav-links">
+                 <li><a href="index.html">Home</a></li>
+                <li><a href="personal.html">Personal</a></li>
+                <li><a href="transport.html">Transport</a></li>
+                <li><a href="industrial.html">Industrial</a></li>
+            </ul>
+            <button id="dark-mode-toggle" class="dark-mode-toggle">🌙</button>
+        </nav>
+    </header>
+
+     <main>
+        <section id="industrial-calculator-page" class="calculator-page">
+            <!-- The .calculator-page class already centers this section -->
+            <h2>🏭 Industrial / SME Carbon Footprint</h2>
+            <form id="industrial-form" class="calculator-form">
+
+                <fieldset>
+                    <legend>⚡ Scope 1: Purchased Energy</legend>
+                    <div class="form-group">
+                        <label for="i-kwh">Electricity (kWh/month)</label>
+                        <input id="i-kwh" type="number" placeholder="e.g., 10000">
+                    </div>
+                    <!-- Add Steam/Heat if relevant -->
+                </fieldset>
+
+                <fieldset>
+                    <legend>🔥 Scope 2: On-site Fuel Combustion</legend>
+                    <div class="form-group">
+                        <label for="i-gas">Natural Gas (m³/month)</label>
+                        <input id="i-gas" type="number" placeholder="e.g., 200">
+                    </div>
+                    <div class="form-group">
+                        <label for="i-diesel">Diesel (litres/month)</label>
+                        <input id="i-diesel" type="number" placeholder="e.g., 500">
+                    </div>
+                    <div class="form-group">
+                        <label for="i-coal">Coal (tonnes/month)</label>
+                        <input id="i-coal" type="number" placeholder="e.g., 5">
+                    </div>
+                    <!-- Add other fuels like Furnace Oil, LPG if needed -->
+                </fieldset>
+
+                <fieldset>
+                    <legend>🚛 Scope 3: Company Vehicles (if not covered elsewhere)</legend>
+                    <div class="form-group">
+                        <label for="i-vehicle-fuel">Vehicle Fuel (litres/month - Petrol/Diesel avg)</label>
+                        <input id="i-vehicle-fuel" type="number" placeholder="e.g., 1000">
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-primary">Calculate & View Results</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container"> <!-- Added container -->
+           <p>© 2025 CarbonWise. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
+
